@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Почисти картошку</title>
+
+<style>
+    body{
+        margin:0;
+        background:#87ceeb;
+        font-family:Arial, sans-serif;
+        overflow:hidden;
+        text-align:center;
+    }
+
+    h1{
+        margin-top:20px;
+        color:white;
+        text-shadow:2px 2px 4px black;
+    }
+
+    #game{
+        position:relative;
+        width:100vw;
+        height:80vh;
+    }
+
+    #potato{
+        position:absolute;
+        width:260px;
+        height:320px;
+        background:#b77735;
+        border-radius:45% 45% 40% 40%;
+        left:50%;
+        top:50%;
+        transform:translate(-50%, -50%);
+        overflow:hidden;
+        box-shadow: inset -15px -15px 30px rgba(0,0,0,0.2);
+    }
+
+    .peel{
+        position:absolute;
+        background:#8a5523;
+        border-radius:50%;
+        cursor:pointer;
+        transition:0.1s;
+    }
+
+    .peel:hover{
+        transform:scale(1.1);
+    }
+
+    #win{
+        position:absolute;
+        top:50%;
+        left:50%;
+        transform:translate(-50%, -50%);
+        font-size:50px;
+        color:yellow;
+        text-shadow:3px 3px 6px black;
+        display:none;
+    }
+</style>
+</head>
+<body>
+
+<h1>Привет я картошка почисти меня!</h1>
+
+<div id="game">
+    <div id="potato"></div>
+    <div id="win">🥔 Картошка почищена! 🥔</div>
+</div>
+
+<script>
+const potato = document.getElementById("potato");
+const win = document.getElementById("win");
+
+let peels = 25;
+let removed = 0;
+
+for(let i=0;i<peels;i++){
+
+    const peel = document.createElement("div");
+    peel.className = "peel";
+
+    const size = Math.random()*45 + 25;
+
+    peel.style.width = size + "px";
+    peel.style.height = size + "px";
+
+    peel.style.left = Math.random()*220 + "px";
+    peel.style.top = Math.random()*280 + "px";
+
+    peel.onclick = () => {
+        peel.remove();
+        removed++;
+
+        if(removed >= peels){
+            potato.style.background = "#f5d77a";
+
+            win.style.display = "block";
+        }
+    };
+
+    potato.appendChild(peel);
+}
+</script>
+
+</body>
+</html>
